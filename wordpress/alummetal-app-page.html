@@ -1,5 +1,5 @@
 <style>
-/* صفحهٔ معرفی وب‌اپلیکیشن آلوم متال — فقط HTML و CSS، بدون جاوااسکریپت و بدون شورت‌کد.
+/* صفحهٔ معرفی وب‌اپلیکیشن آلوم متال — HTML و CSS به‌همراه یک اسکریپت کوچک برای قیمت زندهٔ آلومینیوم؛ بدون شورت‌کد.
    برای درج در «بلوک HTML سفارشی» گوتنبرگ، ویجت HTML المنتور یا ویرایشگر کلاسیک ساخته شده است.
    همهٔ انتخابگرها با .amx شروع می‌شوند تا استایل قالب سایت تغییر نکند؛ هیچ قاعده‌ای روی body یا کلاس‌های بیرونی اثر ندارد.
    رنگ برند: قرمز #b25252 (نسخهٔ کم‌رنگ‌تر #c05f5f فقط برای تزئین) و سرمه‌ای #344652.
@@ -181,16 +181,160 @@
 .amx-pane h2{color:#fff!important;font-size:clamp(19px,2.2cqi,24px)!important;margin:0 0 10px!important;font-weight:800!important;line-height:1.6!important}
 .amx-pane p{margin:0 0 12px!important}
 .amx-pane .amx-cta{margin-top:16px}
-
-</style>
+/* Live aluminium price band (TGJU, client-side). */
+.amx-price{position:relative;overflow:hidden;border:1px solid var(--amx-line);border-radius:18px;background:linear-gradient(135deg,#fff 0%,#f6f9fa 58%,#eef4f6 100%);padding:clamp(18px,2.6cqi,24px);box-shadow:0 16px 36px rgba(52,70,82,.07)}
+.amx-price:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,var(--amx-red),#c98a8a)}
+.amx-price-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.amx-price-title{font-size:clamp(16px,1.9cqi,19px)!important;line-height:1.6!important;color:var(--amx-ink)!important;font-weight:800!important;margin:2px 0 0!important}
+.amx-price-live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#5f6f79;background:#eef3f5;border:1px solid var(--amx-line);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.amx-price-live i{width:6px;height:6px;border-radius:50%;background:#9aacb4;display:block;flex:none}
+.amx-price-body{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+.amx-price-main{flex:1 1 260px;min-width:0}
+.amx-price-label{font-size:12px;color:var(--amx-grey);margin-bottom:2px}
+.amx-price-value{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.amx-price-value strong{font-size:clamp(30px,4.2cqi,44px);line-height:1.2;color:var(--amx-ink2);font-weight:800;letter-spacing:-.5px;font-feature-settings:"tnum"}
+.amx-price-value span{font-size:12.5px;color:var(--amx-grey)}
+.amx-price-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px}
+.amx-price-change{font-size:12.5px;font-weight:700;color:var(--amx-grey)}
+.amx-price-toman{font-size:12.5px;font-weight:700;color:var(--amx-ink)}
+.amx-price-date{font-size:11.5px;color:#7a8a92;margin-top:6px}
+.amx-price-spark{flex:0 1 300px;min-width:min(100%,220px)}
+.amx-price-spark svg{display:block;width:100%;height:84px}
+.amx-price-spark-label{display:block;text-align:center;font-size:11px;color:#7a8a92;margin-top:2px}
+.amx-price-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--amx-line);margin-top:16px;padding-top:12px}
+.amx-price-foot>span{font-size:11px;color:#7a8a92;line-height:1.8}
+.amx-price-foot a{font-size:12.5px;font-weight:700;color:var(--amx-red);white-space:nowrap}
+.amx-price-foot a svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px}
+.amx-price-foot a:hover{color:var(--amx-red-d)}</style>
 <div class="amx" dir="rtl" lang="fa"><div class="amx-intro"><h1>نرم افزار تخصصی آلومینیوم | وب اپلیکیشن آلوم متال</h1><h2>ابزارهای صنعت آلومینیوم، یکجا در دسترس شما</h2></div>
 <div class="amx-hero"><div><span class="amx-kicker"><i></i> اپلیکیشن رسمی آلوم متال آراک</span><div class="amx-hero-title">آلیاژ درست را<br><em>در چند ثانیه</em> پیدا کنید</div>
-<p class="amx-hero-text">وزن مقاطع، دانشنامهٔ آلیاژها، کاتالوگ محصولات و انتخاب آلیاژ بر اساس کاربرد؛ همه در یک اپ سبک و فارسی.</p>
+<p class="amx-hero-text">وزن مقاطع، قیمت روز آلومینیوم، دانشنامهٔ آلیاژها، کاتالوگ محصولات و انتخاب آلیاژ بر اساس کاربرد؛ همه در یک اپ سبک و فارسی.</p>
 <div class="amx-cta"><a class="amx-btn amx-btn-primary" href="https://app-alummetal.ir/" target="_blank" rel="noopener">ورود به اپلیکیشن<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="amx-flip" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="amx-btn amx-btn-ghost" href="#amx-install">آموزش نصب</a></div>
-<div class="amx-tags"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> رایگان</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> بدون ثبت‌نام</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> بدون تبلیغات</span></div></div>
+<div class="amx-tags"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> رایگان</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> بدون ثبت‌نام</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> بدون تبلیغات</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> قیمت روز LME</span></div></div>
 <div class="amx-stage"><div class="amx-stage-inner"><div class="amx-glow" aria-hidden="true"></div>
 <div class="amx-phones"><div class="amx-phone amx-phone-back" aria-hidden="true"><img src="https://app-alummetal.ir/img/screenshots/catalog.png" alt="" loading="lazy" decoding="async"></div>
 <div class="amx-phone"><img src="https://app-alummetal.ir/img/screenshots/home.png" alt="صفحهٔ اصلی اپلیکیشن آلوم متال آراک" width="420" height="1000" decoding="async"></div><div class="amx-badges"><span class="amx-badge amx-badge-one"><i></i> ۹۷ آلیاژ</span><span class="amx-badge amx-badge-two"><i></i> ۴۶۰ ردیف کاتالوگ</span></div></div></div></div></div>
+
+<div class="amx-sec amx-sec-tight"><div class="amx-price" id="amx-price"><div class="amx-price-head"><div><span class="amx-eyebrow">قیمت روز بازار</span><h2 class="amx-price-title">قیمت روز آلومینیوم (LME)</h2></div><span class="amx-price-live" id="amx-price-status"><i></i><span>در حال دریافت…</span></span></div>
+<div class="amx-price-body"><div class="amx-price-main"><div class="amx-price-label">آلومینیوم خالص — LME</div><div class="amx-price-value"><strong id="amx-price-value" aria-live="polite">—</strong><span>دلار / تن</span></div>
+<div class="amx-price-meta"><span class="amx-price-change" id="amx-price-change">—</span><span class="amx-price-toman" id="amx-price-toman">—</span></div>
+<div class="amx-price-date" id="amx-price-date">در حال دریافت قیمت روز…</div></div>
+<div class="amx-price-spark"><svg id="amx-price-chart" viewBox="0 0 320 84" preserveAspectRatio="none" role="img" aria-label="روند سه ماه اخیر قیمت آلومینیوم"></svg><span class="amx-price-spark-label">روند ۳ ماه اخیر</span></div></div>
+<div class="amx-price-foot"><span>منبع: TGJU — قیمت جهانی LME؛ تومان تقریبی است.</span><a href="https://app-alummetal.ir/" target="_blank" rel="noopener">جدول و نمودار کامل در اپ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div></div></div>
+<script>(function () {
+  var root = document.getElementById('amx-price');
+  if (!root) return;
+  var el = function (id) { return document.getElementById(id); };
+  var valueEl = el('amx-price-value');
+  var changeEl = el('amx-price-change');
+  var tomanEl = el('amx-price-toman');
+  var dateEl = el('amx-price-date');
+  var statusEl = el('amx-price-status');
+  var chartEl = el('amx-price-chart');
+  var FALLBACK = { value: 2782.7, usd: 2987000, j: '1405/09/06', pct: -0.954, spark: [3234, 3285.3, 3301.5, 3324.3, 3299.5, 3251.4, 3289, 3259.6, 3268.8, 3212.8, 3108.8, 3131.1, 3048.3, 3013, 3007.8, 3029, 3032.3, 3089.2, 3075.2, 3058.7, 3069.6, 3029.5, 2966.9, 2847.7, 2820.9, 2782.7] };
+  var fa = function (text) { return String(text).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); };
+  var int = function (n) { return fa(Math.round(Number(n) || 0).toLocaleString('en-US')).replace(/,/g, '٬'); };
+  var dec = function (n) { return fa((Math.round((Number(n) || 0) * 100) / 100).toFixed(2)).replace('.', '٫'); };
+  var parseNum = function (raw) {
+    var text = String(raw == null ? '' : raw).replace(/<[^>]*>/g, '').replace(/[,\u066c\s]/g, '').replace(/\u066b/g, '.');
+    if (!text || /^[-.]+$/.test(text)) return null;
+    var n = Number(text.replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : null;
+  };
+  var rowsToHistory = function (rows) {
+    var out = [];
+    (rows || []).forEach(function (row) {
+      if (!Array.isArray(row) || row.length < 8) return;
+      var close = parseNum(row[3]);
+      var date = String(row[6] || '').trim().replace(/\//g, '-');
+      if (close == null || !date) return;
+      out.push({ d: date, j: String(row[7] || '').trim(), c: close });
+    });
+    return out.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  };
+  var clipMonths = function (rows) {
+    if (!rows.length) return rows;
+    var last = new Date(rows[rows.length - 1].d + 'T00:00:00Z');
+    var from = new Date(last.getTime() - 3 * 31 * 24 * 3600 * 1000);
+    return rows.filter(function (row) { return new Date(row.d + 'T00:00:00Z') >= from; });
+  };
+  var buckets = function (rows, target) {
+    if (rows.length <= target) return rows.map(function (row) { return row.c; });
+    var out = [];
+    var size = rows.length / target;
+    for (var i = 0; i < target; i++) {
+      var a = Math.round(i * size);
+      var b = Math.max(a + 1, Math.round((i + 1) * size));
+      var slice = rows.slice(a, b);
+      if (!slice.length) continue;
+      out.push(slice.reduce(function (sum, row) { return sum + row.c; }, 0) / slice.length);
+    }
+    out[out.length - 1] = rows[rows.length - 1].c;
+    return out;
+  };
+  var drawChart = function (values, rising) {
+    if (!chartEl || !values || values.length < 2) return;
+    var w = 320, h = 84, pad = 6;
+    var min = Math.min.apply(null, values);
+    var max = Math.max.apply(null, values);
+    if (max - min < 1) { max += 1; min -= 1; }
+    var span = max - min;
+    var points = values.map(function (v, i) {
+      var x = pad + (i / Math.max(1, values.length - 1)) * (w - pad * 2);
+      var y = pad + (1 - (v - min) / span) * (h - pad * 2);
+      return [x, y];
+    });
+    var line = points.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    var area = 'M' + points[0][0].toFixed(1) + ',' + (h - 1) + ' L' + line.split(' ').join(' L') + ' L' + points[points.length - 1][0].toFixed(1) + ',' + (h - 1) + ' Z';
+    var color = rising ? '#168a63' : '#c2451c';
+    var fill = rising ? 'rgba(22,138,99,.10)' : 'rgba(194,69,28,.10)';
+    chartEl.innerHTML = '<path d="' + area + '" fill="' + fill + '"/><polyline points="' + line + '" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + points[points.length - 1][0].toFixed(1) + '" cy="' + points[points.length - 1][1].toFixed(1) + '" r="3" fill="' + color + '"/>';
+  };
+  var render = function (data, live) {
+    if (!valueEl) return;
+    var pct = Number(data.pct) || 0;
+    var toman = data.usd ? data.value * data.usd / 1000 / 10 : 0;
+    valueEl.textContent = int(data.value);
+    var arrow = pct > 0.0001 ? '▲' : pct < -0.0001 ? '▼' : '•';
+    changeEl.textContent = arrow + ' ' + dec(Math.abs(pct)) + '٪';
+    changeEl.style.color = pct > 0.0001 ? '#0d8a5f' : pct < -0.0001 ? '#c2451c' : '#5f6f79';
+    tomanEl.textContent = toman ? '≈ ' + int(toman) + ' تومان / کیلو' : '';
+    dateEl.textContent = data.j ? 'آخرین معامله: ' + fa(data.j) : 'آخرین قیمت ثبت‌شده';
+    statusEl.innerHTML = '<i style="width:6px;height:6px;border-radius:50%;background:' + (live ? '#168a63' : '#9aacb4') + ';display:block;flex:none"></i><span>' + (live ? 'به‌روزرسانی خودکار' : 'آخرین قیمت ثبت‌شده') + '</span>';
+    drawChart(data.spark, pct >= 0);
+  };
+  var apply = function (history, usd, live) {
+    if (!history.length) return;
+    var last = history[history.length - 1];
+    var prev = history.length > 1 ? history[history.length - 2] : last;
+    var pct = prev && prev.c ? (last.c - prev.c) / prev.c * 100 : 0;
+    render({ value: last.c, pct: pct, usd: usd, j: last.j, spark: buckets(history, 26) }, live);
+  };
+  var fetchJson = function (url) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 9000);
+    return fetch(url, { cache: 'no-store', signal: controller.signal }).then(function (response) {
+      if (!response.ok) throw new Error('http ' + response.status);
+      return response.json();
+    }).finally(function () { clearTimeout(timer); });
+  };
+  var load = function () {
+    var base = 'https://api.tgju.org/v1/market/indicator/summary-table-data/';
+    Promise.all([
+      fetchJson(base + 'basemetal-aluminum?lang=fa&order_dir=desc&length=140'),
+      fetchJson(base + 'price_dollar_rl?lang=fa&order_dir=desc&length=1').catch(function () { return null; })
+    ]).then(function (result) {
+      var history = clipMonths(rowsToHistory(result[0] && result[0].data));
+      if (!history.length) throw new Error('empty history');
+      var rate = result[1] && result[1].data && result[1].data[0] ? parseNum(result[1].data[0][3]) : 0;
+      apply(history, rate || FALLBACK.usd, true);
+    }).catch(function () { render(FALLBACK, false); });
+  };
+  render(FALLBACK, false);
+  load();
+  setInterval(load, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+})();</script>
 <div class="amx-sec"><div class="amx-head"><div><span class="amx-eyebrow">ابزارهای اپ</span><h2>هر چیزی که سرِ کار لازم دارید</h2>
 <p>شش ابزار تخصصی، بدون منوی شلوغ و بدون معطلی.</p></div></div>
 <div class="amx-feats"><div class="amx-feat"><span class="amx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M9 11h1.5m3 0H15M9 15h1.5m3 0H15M9.5 18.5h5"/></svg></span><h3>محاسبهٔ وزن مقاطع</h3>
