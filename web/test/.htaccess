@@ -1,0 +1,35 @@
+# Alum Metal Arak — Apache / cPanel rules for the static web app.
+# Upload this file next to index.html (usually public_html/ or public_html/app/).
+
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  # Never let a browser guess a file's type from its content: the app ships JSON data
+  # files, and a mis-typed response is what turns a data file into an XSS vector.
+  Header set X-Content-Type-Options "nosniff"
+
+  # index.html carries the ?v= query for styles.css / app.js, so it must always be
+  # revalidated with the server. Without this rule a returning visitor can be kept on
+  # an old shell — the app then says "up to date" while showing old files, and the
+  # in-app update popup never appears. Same for version.json and the manifest.
+  <FilesMatch "\.(html|htm|json|webmanifest)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header set Pragma "no-cache"
+  </FilesMatch>
+
+  # Every release changes ?v=N on these files, so a long cache is safe and makes
+  # repeat launches instant.
+  <FilesMatch "\.(css|js|woff2?|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images are mostly not query-versioned (logo, shape guides, social icons), so keep
+  # their cache short enough that a replacement shows up within a week.
+  <FilesMatch "\.(png|jpe?g|svg|webp|ico|gif)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
