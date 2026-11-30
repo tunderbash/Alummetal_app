@@ -94,7 +94,7 @@ html,body,button,a,input,textarea,select,option{font-family:'B Yekan',Tahoma,san
 /* Compact alloy details: a small table with full technical data on demand */
 .alloy-table-head,.alloy-table-row summary{grid-template-columns:48px 92px minmax(0,1fr) 44px 52px}.alloy-open{color:var(--cyan);font-size:9px;white-space:nowrap;text-align:center}.alloy-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.alloy-spec{display:grid;gap:3px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035);min-width:0}.alloy-spec.wide{grid-column:1/-1}.alloy-spec span{color:var(--muted);font-size:8px}.alloy-spec b{color:var(--text);font-size:9px;line-height:1.75;font-weight:700;overflow-wrap:anywhere}.alloy-table-details{padding:8px 10px 10px!important}.alloy-table-row summary .alloy-open{grid-column:5;grid-row:1}.alloy-table-row summary::before{display:none!important}@media(max-width:380px){.alloy-table-head,.alloy-table-row summary{grid-template-columns:40px 72px minmax(0,1fr) 36px 46px;gap:4px;padding-left:7px;padding-right:7px}.alloy-open{font-size:8px}.alloy-spec-grid{gap:5px}.alloy-spec{padding:6px}.alloy-spec b{font-size:8px}}
 /* Light mode contrast: no muted text on white surfaces */
-body.light .form-card label,body.light .form-card label span,body.light .dimension-grid label,body.light .muted-note,body.light .alloy-summary,body.light .alloy-table-details p,body.light .alloy-table-details small,body.light .lab-heading p,body.light .picker-title small,body.light .element-result,body.light .element-result small,body.light .result-caption,body.light .alloy-spec span,body.light .drawer-foot{color:#315761!important}body.light .form-card input,body.light .form-card textarea,body.light .form-card select{border-color:rgba(20,74,87,.28);color:#173b45!important;background:#fff!important}body.light .form-card input::placeholder,body.light .form-card textarea::placeholder{color:#66818a!important;opacity:1}body.light .alloy-spec b,body.light .alloy-short-title,body.light .alloy-series,body.light .catalog-item strong,body.light .page-head h1,body.light .page-head p:not(.eyebrow),body.light .section-heading h2,body.light .contact-card strong,body.light .availability-copy strong{color:#173b45!important}body.light .alloy-table-row summary,body.light .alloy-table-head{color:#173b45}body.light .alloy-open,body.light .text-link{color:#b64c18!important}body.light .service-card small{color:#edf8f8!important}body.light .service-card span:not(.service-icon){color:#fff!important}body.light .drawer-nav a,body.light .drawer-nav a.active{color:#315761!important}body.light .bottom-nav a small{color:#315761!important}body.light .bottom-nav a.active small{color:#b64c18!important}
+body.light .form-card label,body.light .form-card label span,body.light .dimension-grid label,body.light .muted-note,body.light .alloy-summary,body.light .alloy-table-details p,body.light .alloy-table-details small,body.light .lab-heading p,body.light .picker-title small,body.light .element-result,body.light .element-result small,body.light .result-caption,body.light .alloy-spec span,body.light .drawer-foot{color:#315761!important}body.light .form-card input,body.light .form-card textarea,body.light .form-card select{border-color:rgba(20,74,87,.28);color:#173b45!important;background:#fff!important}body.light .form-card input::placeholder,body.light .form-card textarea::placeholder{color:#66818a!important;opacity:1}body.light .alloy-spec b,body.light .alloy-short-title,body.light .alloy-series,body.light .catalog-item strong,body.light .page-head h1,body.light .page-head p:not(.eyebrow),body.light .section-heading h2,body.light .contact-card strong,body.light .availability-copy strong{color:#173b45!important}body.light .alloy-table-row summary,body.light .alloy-table-head{color:#173b45}body.light .alloy-open,body.light .text-link{color:#b64c18!important}body.light .drawer-nav a,body.light .drawer-nav a.active{color:#315761!important}body.light .bottom-nav a small{color:#315761!important}body.light .bottom-nav a.active small{color:#b64c18!important}
 
 /* Workbook catalog: five compact, expandable mobile sheets */
 .catalog-list{display:grid;gap:12px;margin-top:14px}.catalog-sheet{border-radius:22px;overflow:hidden;padding:0}.catalog-sheet-head{width:100%;border:0;background:transparent;color:var(--text);display:flex;align-items:center;gap:10px;padding:14px 13px;text-align:right}.catalog-sheet-head:active{transform:scale(.99)}.catalog-icon{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:14px;color:#ffd0a8;background:linear-gradient(145deg,rgba(255,126,42,.3),rgba(36,190,208,.18));font-size:22px;box-shadow:inset 0 1px rgba(255,255,255,.14)}.catalog-title{display:grid;gap:4px;min-width:0;flex:1}.catalog-title strong{font-size:14px}.catalog-title small{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.catalog-count{color:#ffb574;font-size:10px;white-space:nowrap}.catalog-chevron{font-size:21px;color:#9edfe2;line-height:1;transition:transform .2s var(--ease)}.catalog-sheet.is-open .catalog-chevron{transform:rotate(180deg)}.catalog-sheet-body{padding:0 10px 11px}.catalog-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:rgba(3,16,24,.26);-webkit-overflow-scrolling:touch}.catalog-table{border-collapse:collapse;width:100%;min-width:100%;font-size:10px;direction:rtl}.catalog-table th,.catalog-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.catalog-table th{color:#ffd0a8;background:rgba(255,117,31,.11);font-weight:900;position:sticky;top:0}.catalog-table td{color:var(--text)}.catalog-table tbody tr:last-child td{border-bottom:0}.catalog-table tbody tr:nth-child(even){background:rgba(255,255,255,.035)}.catalog-sheet:not(.show-all) .catalog-table tbody tr:nth-child(n+7){display:none}.catalog-sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px 0;color:var(--muted);font-size:10px}.catalog-expand{border:1px solid rgba(140,232,229,.28);border-radius:10px;padding:7px 10px;background:rgba(140,232,229,.08);color:#a9eeeb;font-family:inherit;font-size:10px}.catalog-expand:active{transform:scale(.96)}body.light .catalog-table-wrap{background:rgba(255,255,255,.65)}body.light .catalog-table th{background:rgba(255,117,31,.12);color:#994414}body.light .catalog-table td{color:#173943}
@@ -574,3 +574,198 @@ body.light .result-box .result-density{color:#40606a}
 body.light .result-box .result-pieces{color:#116b52}
 .result-box.is-error{color:#ffc9a6;border-color:rgba(255,117,31,.45);background:rgba(255,117,31,.13);font-size:11px;line-height:1.8}
 body.light .result-box.is-error{color:#a2400f;border-color:rgba(178,90,23,.45);background:rgba(255,117,31,.1)}
+
+/* ==========================================================================
+   Layer: aluminium price — the strip above «دسترسی سریع» and the price screen.
+   Colours come from the app variables only, so both themes stay readable.
+   ========================================================================== */
+
+/* --- home strip (whole bar is the link to the price screen) --- */
+.aluminum-strip{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:11px 14px;border-radius:20px;border:1px solid rgba(118,221,231,.24);background:linear-gradient(110deg,rgba(20,115,138,.42),rgba(14,37,50,.86));color:var(--text);text-align:start;font-family:inherit;transition:transform .16s var(--ease),border-color .2s}
+.aluminum-strip:active{transform:scale(.985)}
+.aluminum-strip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.strip-main{display:grid;gap:1px;min-width:0;flex:1}
+.strip-label{font-size:9.5px;color:var(--muted);letter-spacing:.4px}
+.strip-label b{font-family:Arial,sans-serif;color:var(--cyan);font-size:9px;letter-spacing:1px}
+.strip-value{font-size:20px;font-weight:800;line-height:1.45;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 5px;white-space:nowrap}
+.strip-value b{font-weight:800;direction:ltr;unicode-bidi:isolate;margin-inline-end:2px}
+.strip-value em{display:inline-block;font-size:9.5px;font-weight:400;font-style:normal;color:var(--muted);direction:rtl}
+.strip-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 5px;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip-sep{opacity:.5;margin:0 2px}
+.strip-sub b{direction:ltr;display:inline-block;font-weight:700}
+.strip-sub .up{color:#4dd6a0}
+.strip-sub .down{color:#ff8a63}
+.strip-toman{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.strip-chart{flex:0 0 108px;width:108px;height:42px;display:block;border-radius:12px;background:rgba(2,14,22,.26);padding:3px 2px}
+.strip-chart canvas{width:100%;height:100%;display:block;direction:ltr}
+.strip-go{flex:0 0 22px;color:var(--muted);display:grid;place-items:center}
+.strip-go svg{width:18px;height:18px}
+html[dir="ltr"] .strip-go svg{transform:scaleX(-1)}
+
+/* --- price screen --- */
+.price-hero{border-radius:22px;padding:15px 16px 12px;margin-bottom:12px}
+.price-hero-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.price-hero-tag{font-size:10px;color:var(--muted);letter-spacing:.3px}
+.price-live{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)}
+.price-live i{width:6px;height:6px;border-radius:99px;background:var(--muted);display:block}
+.price-live.is-live i{background:#4dd6a0;box-shadow:0 0 0 3px rgba(77,214,160,.18)}
+.price-live.is-stale i{background:#ffb057}
+.price-hero-value{display:flex;align-items:baseline;gap:7px;direction:ltr;justify-content:flex-end}
+.price-hero-value strong{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.5px}
+.price-unit{font-size:10px;color:var(--muted)}
+.price-hero-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:4px;direction:ltr;justify-content:flex-end}
+.price-change{font-size:11px;font-weight:700;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.06)}
+.price-change.up{color:#4dd6a0;background:rgba(77,214,160,.13)}
+.price-change.down{color:#ff8a63;background:rgba(255,138,99,.13)}
+.price-change.flat{color:var(--muted)}
+.price-toman{font-size:10px;color:var(--muted)}
+.price-spark-wrap{margin-top:10px;border-radius:14px;background:rgba(2,14,22,.28);padding:8px 6px 4px}
+/* Canvas must not inherit the RTL direction of the page: that would mirror and
+   shift every text label drawn inside the chart. */
+.price-spark-wrap canvas{direction:ltr;display:block;width:100%;height:190px}
+.price-range{display:flex;justify-content:space-between;direction:ltr;font-size:8.5px;color:var(--muted);padding:0 4px}
+
+.price-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.price-stat{border-radius:16px;padding:10px 9px;text-align:center;display:grid;gap:3px}
+.price-stat small{font-size:8.5px;color:var(--muted);line-height:1.6}
+.price-stat strong{font-size:13px;font-weight:800;direction:ltr}
+
+.price-table-card{border-radius:20px;padding:13px 14px 10px;margin-bottom:12px}
+.price-table-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.price-table-head h2{font-size:13px;margin:0}
+.price-table-head small{font-size:8.5px;color:var(--muted)}
+.price-table-scroll{overflow-x:auto;scrollbar-width:thin}
+.price-table{width:100%;border-collapse:collapse;font-size:10px;direction:ltr;white-space:nowrap}
+.price-table th{font-size:8.5px;font-weight:400;color:var(--muted);text-align:end;padding:5px 4px;border-bottom:1px solid var(--line)}
+.price-table td{padding:6px 4px;text-align:end;border-bottom:1px dashed rgba(180,226,238,.08)}
+.price-table tr:last-child td{border-bottom:0}
+.price-table td:first-child,.price-table th:first-child{text-align:start}
+.price-table .cell-up{color:#4dd6a0}
+.price-table .cell-down{color:#ff8a63}
+.price-source-note{font-size:9px;color:var(--muted);line-height:1.9;margin:0 2px 12px}
+
+/* light theme ------------------------------------------------------------- */
+body.light .aluminum-strip{border-color:rgba(20,110,120,.22);background:linear-gradient(110deg,rgba(186,238,235,.85),rgba(238,248,249,.94))}
+body.light .strip-label b{color:#117c88}
+body.light .price-spark-wrap{background:rgba(255,255,255,.6)}
+body.light .strip-chart{background:rgba(255,255,255,.55)}
+body.light .price-change.up{color:#0d8a5f;background:rgba(13,138,95,.12)}
+body.light .price-change.down{color:#c2451c;background:rgba(194,69,28,.12)}
+body.light .price-table td{border-bottom-color:rgba(20,74,87,.1)}
+body.light .price-table .cell-up{color:#0d8a5f}
+body.light .price-table .cell-down{color:#c2451c}
+
+/* five tabs in the bottom bar --------------------------------------------- */
+.bottom-nav{grid-template-columns:repeat(5,1fr)}
+.bottom-nav small{font-size:8px}
+.bottom-nav .price-icon svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+@media(max-width:360px){
+  .strip-chart{flex-basis:74px;width:74px;height:34px}
+  .strip-value{font-size:17px}
+  .price-hero-value strong{font-size:28px}
+  .price-stat strong{font-size:11.5px}
+}
+
+/* ==========================================================================
+   Home polish: the price bar becomes the visual lead, the six shortcut
+   cards stay compact, and every card turns light in the light theme.
+   ========================================================================== */
+
+/* --- bigger, richer aluminium price bar --- */
+.aluminum-strip{
+  position:relative;
+  overflow:hidden;
+  margin-top:16px;
+  padding:15px 17px;
+  gap:14px;
+  border-radius:24px;
+  border-color:rgba(118,221,231,.3);
+  background:linear-gradient(120deg,rgba(23,138,158,.5),rgba(11,36,49,.9) 52%,rgba(13,48,62,.94));
+  box-shadow:0 18px 38px rgba(2,18,28,.36),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.aluminum-strip:before{
+  content:"";
+  position:absolute;
+  inset:auto -46px -70px auto;
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(140,232,229,.22),transparent 70%);
+  pointer-events:none;
+}
+.aluminum-strip > *{position:relative;z-index:1}
+@media(hover:hover){
+  .aluminum-strip:hover{border-color:rgba(140,232,229,.48);transform:translateY(-1px)}
+}
+.strip-main{gap:3px}
+.strip-label{font-size:11px;letter-spacing:.5px}
+.strip-label b{font-size:10px;letter-spacing:1.2px}
+.strip-value{font-size:26px;line-height:1.3}
+.strip-value em{font-size:11px}
+.strip-sub{font-size:11px}
+.strip-chart{flex:0 0 122px;width:122px;height:54px;border-radius:15px;padding:4px 3px;background:rgba(2,14,22,.32)}
+.strip-go{flex:0 0 26px}
+.strip-go svg{width:20px;height:20px}
+
+/* --- compact shortcut cards --- */
+.service-grid{gap:10px}
+.service-grid .service-card{
+  min-height:96px;
+  padding:12px;
+  gap:3px;
+  border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 20px rgba(0,0,0,.16);
+}
+.service-grid .service-icon{
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  margin-bottom:2px;
+}
+.service-icon svg{width:19px;height:19px}
+.service-grid .service-card span:not(.service-icon){
+  font-size:12px;
+  line-height:1.55;
+  font-weight:700;
+}
+.service-grid .service-card small{
+  font-size:9px;
+  line-height:1.6;
+}
+
+/* --- light theme: white tiles with coloured icons, never the dark navy --- */
+body.light .aluminum-strip{
+  border-color:rgba(20,110,120,.22);
+  background:linear-gradient(120deg,#e6faf9,#f7fdfd 55%,#eef8fa);
+  box-shadow:0 16px 34px rgba(34,83,94,.12),inset 0 1px 0 #fff;
+}
+body.light .aluminum-strip:before{background:radial-gradient(circle,rgba(36,190,208,.16),transparent 70%)}
+body.light .strip-value{color:#0f3d4a}
+body.light .service-grid .service-card,
+body.light .service-grid .service-card.teal,
+body.light .service-grid .service-card.slate,
+body.light .service-grid .service-card.cyan{
+  background:linear-gradient(145deg,#ffffff,#eef7f8);
+  border:1px solid rgba(20,74,87,.12);
+  box-shadow:0 10px 24px rgba(34,83,94,.08),inset 0 1px 0 #fff;
+}
+body.light .service-grid .service-card.orange{background:linear-gradient(145deg,#fffaf4,#ffeedd)}
+body.light .service-grid .service-card.plum{background:linear-gradient(145deg,#fbf8ff,#f1ebfa)}
+body.light .service-grid .service-card.lime{background:linear-gradient(145deg,#f7fffb,#e6f6ee)}
+body.light .service-grid .service-card:before{background:rgba(140,232,229,.14)}
+body.light .service-grid .service-card span:not(.service-icon){color:#173b45}
+body.light .service-grid .service-card small{color:#5b737b}
+body.light .service-icon{background:rgba(36,190,208,.12);color:#0f7b8a}
+body.light .service-card.orange .service-icon{background:rgba(255,117,31,.13);color:#c85a12}
+body.light .service-card.slate .service-icon{background:rgba(62,89,114,.12);color:#3e5972}
+body.light .service-card.cyan .service-icon{background:rgba(24,123,141,.12);color:#136d7c}
+body.light .service-card.plum .service-icon{background:rgba(91,74,126,.12);color:#5b4a7e}
+body.light .service-card.lime .service-icon{background:rgba(29,125,106,.12);color:#1d7d6a}
+
+@media(max-width:360px){
+  .strip-chart{flex:0 0 96px;width:96px;height:46px}
+  .strip-value{font-size:22px}
+  .service-grid .service-card{min-height:88px;padding:10px}
+  .service-grid .service-card span:not(.service-icon){font-size:11px}
+  .service-grid .service-card small{font-size:8.5px}
+}

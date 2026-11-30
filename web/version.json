@@ -1,10 +1,16 @@
 {
-  "version": "1.2.7",
-  "date": "1405-09-07",
+  "version": "1.2.8",
+  "date": "1405-09-10",
   "notes": [
-    "دو کاتالوگ جدید اضافه شد: «کاتالوگ قوطی» با سایز، ضخامت و وزن شاخه و «کاتالوگ نبشی» با سایز، نوع (ساده/آجدار)، ضخامت، طول و وزن شاخه"
+    "صفحهٔ «قیمت روز آلومینیوم» اضافه شد: نمودار سه ماه اخیر، آمار قیمت و جدول ۱۰ روز آخر",
+    "نوار قیمت آلومینیوم در خانه بزرگ‌تر و خواناتر شد و با یک لمس صفحهٔ قیمت را باز می‌کند",
+    "شش کارت دسترسی سریع فشرده‌تر شدند و در تم روشن، روشن و رنگی نمایش داده می‌شوند",
+    "قیمت‌ها روی گوشی خودکار به‌روز می‌شوند و در حالت آفلاین آخرین قیمت ذخیره‌شده نمایش داده می‌شود"
   ],
   "notesEn": [
-    "Two new catalogues: “Box section catalogue” with size, wall thickness and weight per bar, and “Angle catalogue” with size, type (plain/ribbed), thickness, length and weight per bar"
+    "New “Aluminium daily price” screen with a three-month chart, price stats and a last-10-days table",
+    "The aluminium price bar on the home screen is larger and opens the price screen with one tap",
+    "The six shortcut cards are more compact and now render light and colourful in the light theme",
+    "Prices refresh automatically on your device and fall back to the last saved price when offline"
   ]
 }

@@ -718,6 +718,30 @@ A356.0 — ریختگی دقیق و قطعات سبک	<pattern/skip>
 نوع	Type
 ساده	Plain
 آجدار	Ribbed
+آلومینیوم	Aluminium
+در حال دریافت قیمت…	Fetching the price…
+بازار آلومینیوم	Aluminium market
+قیمت روز آلومینیوم	Today's aluminium price
+نرخ جهانی شمش آلومینیوم (LME) و روند سه ماه اخیر؛ برای خرید مقاطع، تماس بگیرید.	World LME aluminium ingot price and the trend of the last three months; call us for section availability.
+آلومینیوم خالص — LME	Pure aluminium — LME
+در حال دریافت…	Fetching…
+دلار / تن	USD / tonne
+کمترین (۳ ماه)	Low (3 months)
+بیشترین (۳ ماه)	High (3 months)
+میانگین (۳ ماه)	Average (3 months)
+جدول قیمت روزانه	Daily price table
+۱۰ روز معاملاتی آخر	Last 10 trading days
+تاریخ	Date
+بازگشایی	Open
+کف	Low
+سقف	High
+بسته	Close
+تغییر	Change
+منبع: TGJU — بازار فلزات پایه. قیمت هر تن متریک به دلار؛ معادل تومانی با نرخ روز دلار تخمینی است و مبنای قطعی معامله نیست.	Source: TGJU — base metals market. Price per metric tonne in USD; the toman figure is an estimate at today's dollar rate and is not a firm basis for a deal.
+قیمت قطعی و موجودی مقاطع	Firm price and section availability
+قیمت روز آلومینیوم — مشاهدهٔ صفحهٔ قیمت	Today's aluminium price — open the price page
+نمودار قیمت آلومینیوم در سه ماه اخیر	Aluminium price chart for the last three months
+قیمت	Price
 
 ---- patterns ----
 وزن تقریبی: {0} کیلوگرم — چگالی {1} گرم بر سانتی‌متر مکعب	Approximate weight: {0} kg — density {1} g/cm³

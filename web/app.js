@@ -76,6 +76,13 @@ function navigate(route) {
   const target = document.getElementById(route) || $('#home');
   $$('[data-screen]').forEach((screen) => screen.classList.toggle('active', screen === target));
   $$('[data-route]').forEach((link) => link.classList.toggle('active', link.dataset.route === route));
+  // A canvas that was drawn while its screen was hidden has no real width, so the
+  // price chart is laid out again once the screen is actually visible.
+  if (route === 'price') {
+    const redraw = () => { try { renderPrice(); } catch { /* the price layer may not be loaded yet */ } };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(redraw);
+    window.setTimeout(redraw, 60);
+  }
   // The address bar stays exactly as the visitor typed it: screens are switched in
   // memory only, so no #hash and no ?query ever shows up while browsing.
   closeDrawer();
@@ -444,6 +451,8 @@ function applyLanguage(lang, remember = true) {
     description.setAttribute('content', isEnglish() ? 'Aluminium software and the Alum Metal app: aluminium section weight calculator, product catalogue, alloy encyclopedia, alloy selection by application, alloy comparison and composition-based suggestions' : description.__fa);
   }
   translateTree(document.body);
+  // The price layer builds its own text and canvas labels, so it repaints itself.
+  try { if (typeof renderPrice === 'function') renderPrice(); } catch { /* not loaded yet */ }
   // The update notes come from version.json, so the dialog is re-rendered to switch language.
   if (updateDialog && updateDialog.open) openUpdateDialog();
 }
@@ -470,7 +479,7 @@ new MutationObserver(translateSoon).observe(document.documentElement, {
 // Direction is set right away so the very first paint is already LTR in English mode.
 if (isEnglish()) { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
 
-const i18nReady = fetch('i18n.json?v=1.2.7', { cache: 'no-store' })
+const i18nReady = fetch('i18n.json?v=1.2.8', { cache: 'no-store' })
   .then((response) => (response.ok ? response.json() : null))
   .then((payload) => { if (payload && payload.map) { compileI18n(payload); applyLanguage(currentLang, false); } })
   .catch(() => { /* without the dictionary the app simply stays Persian */ });
@@ -1238,3 +1247,607 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden || Date.now() - lastUpdateCheck < 10 * 60 * 1000) return;
   checkForUpdate();
 });
+
+/* ==========================================================================
+   Layer: aluminium price — live LME quote from TGJU plus a three-month chart.
+   Everything runs in the visitor's browser: no build step, no server job, no
+   API key. If the network (or TGJU) is unavailable, the last stored snapshot
+   from prices.json is shown instead, so the screen is never empty.
+   ========================================================================== */
+const PRICE_API = 'https://api.tgju.org/v1/market/indicator/summary-table-data/';
+const PRICE_SYMBOLS = { metal: 'basemetal-aluminum', usd: 'price_dollar_rl' };
+const PRICE_CACHE_KEY = 'alum-price-cache';
+const PRICE_REFRESH_MS = 10 * 60 * 1000;   // the strip is refreshed at most every ten minutes
+const PRICE_MONTHS = 3;
+
+const priceState = {
+  history: [],        // [{d:'2026-11-27', j:'1405/09/06', o,l,h,c}] oldest first
+  usdIrr: 0,
+  source: '',
+  live: false,
+  fetchedAt: 0,
+  generatedAt: '',
+  pending: null,
+};
+
+const stripTag = (value) => String(value ?? '').replace(/<[^>]*>/g, '').trim();
+const stripNumber = (value) => {
+  const text = stripTag(value).replace(/[,\u066c\s]/g, '').replace(/[\u066b]/g, '.');
+  if (!text || /^[-.]+$/.test(text)) return null;
+  const parsed = Number(text.replace(/[^0-9.\-]/g, ''));
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
+// TGJU sends daily rows newest-first as: open, low, high, close, change, %, gregorian, jalali.
+function priceRowsFromTgju(rows) {
+  const out = [];
+  (rows || []).forEach((row) => {
+    if (!Array.isArray(row) || row.length < 8) return;
+    const close = stripNumber(row[3]);
+    const date = String(row[6] || '').trim().replace(/\//g, '-');
+    if (close === null || !date) return;
+    out.push({ d: date, j: String(row[7] || '').trim(), o: stripNumber(row[0]), l: stripNumber(row[1]), h: stripNumber(row[2]), c: close });
+  });
+  return out.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+}
+
+// Three calendar months back from the newest trading day, not from "today": the
+// exchange rests on holidays, so today's date can be several days ahead of the data.
+function priceClipMonths(rows, months = PRICE_MONTHS) {
+  if (!rows.length) return rows;
+  const last = new Date(rows[rows.length - 1].d + 'T00:00:00Z');
+  const from = new Date(last.getTime() - months * 31 * 24 * 3600 * 1000);
+  return rows.filter((row) => new Date(row.d + 'T00:00:00Z') >= from);
+}
+
+function priceFetchJson(url) {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 9000);
+  return fetch(url, { cache: 'no-store', signal: controller.signal }).finally(() => window.clearTimeout(timer));
+}
+
+async function fetchLivePrice() {
+  const metalUrl = PRICE_API + PRICE_SYMBOLS.metal + '?lang=fa&order_dir=desc&length=140';
+  const metal = await priceFetchJson(metalUrl).then((response) => { if (!response.ok) throw new Error('metal ' + response.status); return response.json(); });
+  const rows = priceClipMonths(priceRowsFromTgju(metal.data));
+  if (!rows.length) throw new Error('empty metal history');
+  let usdIrr = 0;
+  try {
+    const usd = await priceFetchJson(PRICE_API + PRICE_SYMBOLS.usd + '?lang=fa&order_dir=desc&length=1').then((response) => (response.ok ? response.json() : null));
+    const rate = Array.isArray(usd?.data) ? usd.data[0] : null;
+    usdIrr = rate ? (stripNumber(rate[3]) || 0) : 0;
+  } catch { /* the rial estimate is optional */ }
+  return { history: rows, usdIrr, source: 'live' };
+}
+
+function priceCacheRead() {
+  try {
+    const raw = localStorage.getItem(PRICE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && Array.isArray(parsed.history) && parsed.history.length ? parsed : null;
+  } catch { return null; }
+}
+
+function priceCacheWrite(data) {
+  try { localStorage.setItem(PRICE_CACHE_KEY, JSON.stringify(data)); } catch { /* private mode */ }
+}
+
+function priceApply(data) {
+  priceState.history = priceClipMonths(data.history || []);
+  priceState.usdIrr = Number(data.usdIrr || 0);
+  priceState.source = data.source || '';
+  priceState.live = data.source === 'live';
+  priceState.generatedAt = data.generatedAt || '';
+  priceState.fetchedAt = Date.now();
+}
+
+// The snapshot that ships with the app (prices.json) is the last resort: first
+// launch with no internet, or a network that cannot reach tgju.org.
+async function priceSnapshot() {
+  try {
+    const response = await fetchWithTimeout('prices.json', 8000);
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!Array.isArray(data.history) || !data.history.length) return null;
+    return { history: data.history, usdIrr: Number(data.usd_irr || 0), source: 'snapshot', generatedAt: data.generated_at || '' };
+  } catch { return null; }
+}
+
+async function loadPrice(force = false) {
+  const cached = priceCacheRead();
+  if (cached) priceApply({ ...cached, source: 'cache' });
+  if (cached) renderPrice();
+  if (!force && cached && Date.now() - cached.fetchedAt < PRICE_REFRESH_MS) return;
+  if (priceState.pending) return priceState.pending;
+  priceState.pending = (async () => {
+    try {
+      const live = await fetchLivePrice();
+      priceApply({ ...live, source: 'live' });
+      priceCacheWrite({ history: priceState.history, usdIrr: priceState.usdIrr, fetchedAt: Date.now() });
+      renderPrice();
+    } catch {
+      if (!priceState.history.length) {
+        const snapshot = await priceSnapshot();
+        if (snapshot) { priceApply(snapshot); renderPrice(); }
+        else renderPrice();
+      } else {
+        renderPrice();   // keep showing the cache, only the freshness badge changes
+      }
+    } finally {
+      priceState.pending = null;
+    }
+  })();
+  return priceState.pending;
+}
+
+/* ---- formatting ---------------------------------------------------------- */
+// Grants separators in the app's numeral style: Persian uses «٬» and «٫», English uses , and .
+const priceInt = (value) => {
+  const text = Math.round(Number(value) || 0).toLocaleString('en-US');
+  return isEnglish() ? text : faDigits(text).replace(/,/g, '٬');
+};
+const priceDecimal = (value) => {
+  const text = (Math.round(Number(value) * 100) / 100).toFixed(2);
+  return isEnglish() ? text : faDigits(text).replace('.', '٫');
+};
+const priceSigned = (value) => (value > 0 ? '+' : value < 0 ? '−' : '') + priceInt(Math.abs(value));
+
+function priceText(value) {
+  // Persian mode gets Persian digits; the chart and the big number follow the app language.
+  return priceInt(value);
+}
+
+// Every string this layer puts on screen is written in both languages; the i18n
+// observer would otherwise need a dictionary entry for each dynamically built
+// fragment (units, freshness labels, empty states).
+const priceL = (fa, en) => (isEnglish() ? en : fa);
+
+function priceTomanPerKg(usdPerTonne, usdIrr) {
+  if (!usdPerTonne || !usdIrr) return null;
+  // USD per tonne -> rial per kg (usd_irr is quoted per USD), then to toman.
+  return (usdPerTonne * usdIrr) / 1000 / 10;
+}
+
+function priceTrendInfo() {
+  const rows = priceState.history;
+  if (!rows.length) return null;
+  const last = rows[rows.length - 1];
+  const previous = rows.length > 1 ? rows[rows.length - 2] : null;
+  const diff = previous ? last.c - previous.c : 0;
+  const percent = previous && previous.c ? (diff / previous.c) * 100 : 0;
+  return { last, previous, diff, percent };
+}
+
+function priceFreshness() {
+  if (priceState.live) return { label: priceL('زنده', 'Live'), cls: 'is-live' };
+  if (priceState.history.length) {
+    const stamp = priceState.generatedAt || '';
+    const day = stamp ? new Date(stamp) : new Date(priceState.fetchedAt);
+    const age = (Date.now() - day.getTime()) / 3600000;
+    if (age < 36) return { label: priceL('آخرین قیمت ثبت‌شده', 'Last recorded price'), cls: 'is-stale' };
+    return { label: priceL('آفلاین — آخرین نسخهٔ ذخیره‌شده', 'Offline — last saved snapshot'), cls: 'is-stale' };
+  }
+  return { label: priceL('در دسترس نیست', 'Not available'), cls: '' };
+}
+
+/* ---- drawing ------------------------------------------------------------- */
+// A small time-series chart: smooth line, price grid with labels, date ticks,
+// last-point marker and an interactive crosshair (touch and mouse).
+function priceChartColors() {
+  const light = document.body.classList.contains('light');
+  return {
+    text: light ? '#4d6a73' : '#9cafb8',
+    grid: light ? 'rgba(20,74,87,.13)' : 'rgba(180,226,238,.10)',
+    up: light ? '#0d8a5f' : '#4dd6a0',
+    down: light ? '#c2451c' : '#ff8a63',
+    fill: light ? 'rgba(13,138,95,.18)' : 'rgba(77,214,160,.20)',
+    fillDown: light ? 'rgba(194,69,28,.15)' : 'rgba(255,138,99,.17)',
+    surface: light ? '#ffffff' : '#10364a',
+  };
+}
+
+// Catmull–Rom through the points as cubic Béziers: removes the "join the dots"
+// look without inventing bumps that are not in the data.
+function priceSmoothPath(ctx, points) {
+  if (points.length < 2) return;
+  ctx.moveTo(points[0].x, points[0].y);
+  for (let index = 0; index < points.length - 1; index++) {
+    const p0 = points[index - 1] || points[index];
+    const p1 = points[index];
+    const p2 = points[index + 1];
+    const p3 = points[index + 2] || p2;
+    ctx.bezierCurveTo(
+      p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6,
+      p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6,
+      p2.x, p2.y,
+    );
+  }
+}
+
+// A sparkline has no room for sixty trading days: in ~100 px they collapse into a
+// trembling scribble. Averaging them into a couple of dozen buckets keeps the shape
+// of the trend and gives a calm line.
+function priceSparkRows(rows, target = 26) {
+  if (rows.length <= target) return rows;
+  const out = [];
+  const bucket = rows.length / target;
+  for (let index = 0; index < target; index++) {
+    const from = Math.round(index * bucket);
+    const to = Math.max(from + 1, Math.round((index + 1) * bucket));
+    const slice = rows.slice(from, to);
+    if (!slice.length) continue;
+    const average = slice.reduce((sum, row) => sum + row.c, 0) / slice.length;
+    out.push({ ...slice[slice.length - 1], c: average });
+  }
+  // The right edge must be today's real close, not a bucket average.
+  out[out.length - 1] = { ...rows[rows.length - 1] };
+  return out;
+}
+
+function priceNiceStep(span, targetTicks) {
+  const raw = span / Math.max(1, targetTicks);
+  const magnitude = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  const normalized = raw / magnitude;
+  const step = normalized >= 5 ? 5 : normalized >= 2 ? 2 : 1;
+  return step * magnitude;
+}
+
+const priceCharts = new WeakMap();
+
+// Lays the chart out once per draw and remembers the geometry for the crosshair.
+function priceLayout(canvas, rows, options) {
+  const compact = options.compact === true;
+  const geometry = {
+    compact,
+    padLeft: compact ? 4 : 48,
+    padRight: compact ? 4 : 12,
+    padTop: compact ? 5 : 18,
+    padBottom: compact ? 5 : 30,
+  };
+  const values = rows.map((row) => row.c);
+  let min = Math.min(...values);
+  let max = Math.max(...values);
+  if (max - min < 1) { max += 1; min -= 1; }
+  const padding = (max - min) * 0.14;
+  geometry.lo = min - padding;
+  geometry.hi = max + padding;
+  const span = geometry.hi - geometry.lo;
+  geometry.cssWidth = canvas.clientWidth;
+  geometry.cssHeight = canvas.clientHeight;
+  if (!geometry.cssWidth || !geometry.cssHeight) return null;
+  geometry.plotW = geometry.cssWidth - geometry.padLeft - geometry.padRight;
+  geometry.plotH = geometry.cssHeight - geometry.padTop - geometry.padBottom;
+  geometry.rows = rows;
+  geometry.rising = rows[rows.length - 1].c >= rows[0].c;
+  geometry.points = rows.map((row, index) => ({
+    x: geometry.padLeft + (index / Math.max(1, rows.length - 1)) * geometry.plotW,
+    y: geometry.padTop + (1 - (row.c - geometry.lo) / span) * geometry.plotH,
+  }));
+  return geometry;
+}
+
+function pricePaint(canvas, geometry, activeIndex) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const ratio = window.devicePixelRatio || 1;
+  const { compact, cssWidth, cssHeight, padLeft, padRight, padTop, padBottom, plotW, plotH } = geometry;
+  const colors = priceChartColors();
+  const lineColor = geometry.rising ? colors.up : colors.down;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, cssWidth, cssHeight);
+
+  /* grid and price labels ------------------------------------------------ */
+  if (!compact) {
+    const step = priceNiceStep(geometry.hi - geometry.lo, 4);
+    const first = Math.ceil(geometry.lo / step) * step;
+    ctx.font = '9px "B Yekan", Tahoma, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let value = first; value <= geometry.hi; value += step) {
+      const gy = geometry.points.length
+        ? padTop + (1 - (value - geometry.lo) / (geometry.hi - geometry.lo)) * plotH
+        : padTop;
+      ctx.beginPath();
+      ctx.setLineDash([2, 5]);
+      ctx.moveTo(padLeft, gy);
+      ctx.lineTo(cssWidth - padRight, gy);
+      ctx.strokeStyle = colors.grid;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const label = Math.round(value).toLocaleString('en-US').replace(/,/g, '٬');
+      ctx.fillStyle = colors.text;
+      ctx.fillText(isEnglish() ? label : faDigits(label).replace(/,/g, '٬'), padLeft - 6, gy);
+    }
+
+    /* dates along the bottom --------------------------------------------- */
+    const ticks = 3;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    const jalaliMonths = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+    for (let index = 0; index <= ticks; index++) {
+      const at = Math.round((index / ticks) * (geometry.rows.length - 1));
+      const row = geometry.rows[at];
+      if (!row) continue;
+      let label;
+      if (isEnglish()) {
+        label = row.d.slice(5);
+      } else {
+        // row.j is Jalali (1405/09/06). The canvas draws left-to-right, so the
+        // pieces are ordered so the result reads «۶ شهریور» in Persian.
+        const parts = String(row.j || row.d).split('/');
+        label = parts.length === 3
+          ? `${jalaliMonths[(Number(parts[1]) - 1) % 12]} ${parts[2]}`
+          : String(row.j || row.d);
+      }
+      const tx = Math.min(Math.max(geometry.points[at].x, padLeft + 26), cssWidth - padRight - 26);
+      ctx.fillStyle = colors.text;
+      ctx.fillText(isEnglish() ? label : String.fromCharCode(0x2067) + faDigits(label) + String.fromCharCode(0x2069), tx, cssHeight - padBottom + 8);
+    }
+  }
+
+  /* area under the line -------------------------------------------------- */
+  const gradient = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+  gradient.addColorStop(0, geometry.rising ? colors.fill : colors.fillDown);
+  gradient.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.beginPath();
+  priceSmoothPath(ctx, geometry.points);
+  ctx.lineTo(geometry.points[geometry.points.length - 1].x, padTop + plotH);
+  ctx.lineTo(geometry.points[0].x, padTop + plotH);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
+
+  /* the line ------------------------------------------------------------- */
+  ctx.beginPath();
+  priceSmoothPath(ctx, geometry.points);
+  ctx.strokeStyle = lineColor;
+  ctx.lineWidth = compact ? 1.6 : 2.2;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  if (!compact) {
+    ctx.shadowColor = geometry.rising ? 'rgba(77,214,160,.30)' : 'rgba(255,138,99,.28)';
+    ctx.shadowBlur = 9;
+    ctx.shadowOffsetY = 3;
+  }
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+
+  /* marker on the last day ----------------------------------------------- */
+  const lastPoint = geometry.points[geometry.points.length - 1];
+  if (!compact) {
+    ctx.beginPath();
+    ctx.arc(lastPoint.x, lastPoint.y, 8, 0, Math.PI * 2);
+    ctx.fillStyle = geometry.rising ? 'rgba(77,214,160,.15)' : 'rgba(255,138,99,.15)';
+    ctx.fill();
+  }
+  ctx.beginPath();
+  ctx.arc(lastPoint.x, lastPoint.y, compact ? 2 : 3.2, 0, Math.PI * 2);
+  ctx.fillStyle = lineColor;
+  ctx.fill();
+  ctx.strokeStyle = colors.surface;
+  ctx.lineWidth = compact ? 1 : 1.8;
+  ctx.stroke();
+
+  /* crosshair ------------------------------------------------------------ */
+  if (activeIndex === null || activeIndex === undefined) return;
+  const point = geometry.points[activeIndex];
+  if (!point) return;
+
+  ctx.beginPath();
+  ctx.moveTo(point.x, padTop);
+  ctx.lineTo(point.x, padTop + plotH);
+  ctx.strokeStyle = colors.grid;
+  ctx.setLineDash([3, 3]);
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.beginPath();
+  ctx.arc(point.x, point.y, 4.2, 0, Math.PI * 2);
+  ctx.fillStyle = lineColor;
+  ctx.fill();
+  ctx.strokeStyle = colors.surface;
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  if (compact) return;
+  const row = geometry.rows[activeIndex];
+  const value = Math.round(row.c).toLocaleString('en-US').replace(/,/g, '٬');
+  const raw = value + ' · ' + (row.j || row.d);
+  const text = isEnglish() ? raw : faDigits(raw).replace(/,/g, '٬');
+  ctx.font = 'bold 10px "B Yekan", Tahoma, sans-serif';
+  const boxW = ctx.measureText(text).width + 18;
+  const boxH = 23;
+  const boxX = Math.min(Math.max(point.x - boxW / 2, 4), cssWidth - boxW - 4);
+  const boxY = Math.max(padTop + 2, point.y - boxH - 10);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(boxX, boxY, boxW, boxH, 8);
+  else ctx.rect(boxX, boxY, boxW, boxH);
+  ctx.fillStyle = colors.surface;
+  ctx.fill();
+  ctx.strokeStyle = colors.grid;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.fillStyle = colors.text;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, boxX + boxW / 2, boxY + boxH / 2);
+}
+
+function priceDrawChart(canvas, rows, options = {}) {
+  if (!canvas || !rows.length) return false;
+  // A hidden screen (or a stylesheet that has not applied yet) reports size 0.
+  // Drawing then would bake a wrong size into the bitmap, so the caller retries.
+  const geometry = priceLayout(canvas, rows, options);
+  if (!geometry) return false;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(geometry.cssWidth * ratio);
+  canvas.height = Math.round(geometry.cssHeight * ratio);
+  priceCharts.set(canvas, geometry);
+  pricePaint(canvas, geometry, null);
+  priceBindChart(canvas);
+  return true;
+}
+
+// Touch and mouse both drive the crosshair; one set of handlers per canvas.
+function priceBindChart(canvas) {
+  if (canvas.__priceBound) return;
+  canvas.__priceBound = true;
+  // The strip on the home screen is a tiny decorative sparkline inside a button:
+  // a crosshair there would fight the tap and smear the line, so it stays static.
+  const geometry = priceCharts.get(canvas);
+  if (!geometry || geometry.compact) return;
+  const indexAt = (event) => {
+    const geometry = priceCharts.get(canvas);
+    if (!geometry) return null;
+    const point = event.touches ? event.touches[0] : event;
+    if (!point) return null;
+    const rect = canvas.getBoundingClientRect();
+    const px = point.clientX - rect.left;
+    const ratioX = (px - geometry.padLeft) / Math.max(1, geometry.plotW);
+    const index = Math.round(ratioX * (geometry.rows.length - 1));
+    return Math.min(Math.max(index, 0), geometry.rows.length - 1);
+  };
+  const show = (event) => {
+    const geometry = priceCharts.get(canvas);
+    const index = indexAt(event);
+    if (!geometry || index === null) return;
+    if (event.pointerType === 'touch' && event.cancelable) event.preventDefault();
+    pricePaint(canvas, geometry, index);
+  };
+  const hide = () => {
+    const geometry = priceCharts.get(canvas);
+    if (geometry) pricePaint(canvas, geometry, null);
+  };
+  canvas.addEventListener('pointermove', show);
+  canvas.addEventListener('pointerdown', show);
+  canvas.addEventListener('pointerleave', hide);
+  canvas.addEventListener('pointercancel', hide);
+  canvas.style.touchAction = 'pan-y';
+}
+
+let priceRenderedOnce = false;
+function renderPrice() {
+  priceRenderedOnce = true;
+  const trend = priceTrendInfo();
+  const fresh = priceFreshness();
+
+  /* home strip ------------------------------------------------------------- */
+  const stripValue = $('#homePriceValue');
+  if (stripValue) {
+    if (trend) {
+      stripValue.innerHTML = `<b>${priceText(trend.last.c)}</b> <em>${priceL('دلار / تن', 'USD / tonne')}</em>`;
+      const percent = priceDecimal(Math.abs(trend.percent));
+      const cls = trend.diff > 0.0001 ? 'up' : trend.diff < -0.0001 ? 'down' : '';
+      const arrow = trend.diff > 0.0001 ? '▲' : trend.diff < -0.0001 ? '▼' : '•';
+      const toman = priceTomanPerKg(trend.last.c, priceState.usdIrr);
+      let sub = `<b class="${cls}">${arrow} ${percent}٪</b>`;
+      if (toman) sub += `<span class="strip-toman"><span class="strip-sep">·</span>${priceText(Math.round(toman))} ${priceL('تومان / کیلو', 'toman / kg')}</span>`;
+      $('#homePriceSub').innerHTML = sub;
+    } else {
+      stripValue.innerHTML = '<b>—</b>';
+      const sub = $('#homePriceSub');
+      if (sub) sub.textContent = priceL('قیمت در دسترس نیست', 'Price unavailable');
+    }
+    const stripCanvas = $('#homePriceChart');
+    if (stripCanvas) {
+      if (!stripCanvas.querySelector('canvas')) stripCanvas.innerHTML = '<canvas></canvas>';
+      priceDrawChart(stripCanvas.querySelector('canvas'), priceSparkRows(priceState.history.slice(-40)), { compact: true });
+    }
+  }
+
+  /* price screen ----------------------------------------------------------- */
+  const change = $('#priceChange');
+  if ($('#priceValue')) {
+    if (trend) {
+      $('#priceValue').textContent = priceText(trend.last.c);
+      const diffText = `${trend.diff > 0 ? '▲' : trend.diff < 0 ? '▼' : '•'} ${priceDecimal(Math.abs(trend.percent))}٪`;
+      change.textContent = diffText;
+      change.className = 'price-change ' + (trend.diff > 0.0001 ? 'up' : trend.diff < -0.0001 ? 'down' : 'flat');
+      const toman = priceTomanPerKg(trend.last.c, priceState.usdIrr);
+      const tomanCell = $('#priceToman');
+      tomanCell.hidden = !toman;
+      if (toman) tomanCell.textContent = `≈ ${priceText(Math.round(toman))} ${priceL('تومان / کیلو', 'toman / kg')}`;
+      $('#priceRangeFrom').textContent = trend.last.j
+        ? priceL('آخرین روز: ' + faDigits(trend.last.j), 'Last day: ' + trend.last.d)
+        : trend.last.d;
+      $('#priceRangeTo').textContent = priceL(
+        `${priceText(priceState.history.length)} روز معاملاتی`,
+        `${priceState.history.length} trading days`,
+      );
+      const values = priceState.history.map((row) => row.c);
+      $('#priceLow').textContent = priceText(Math.min(...values));
+      $('#priceHigh').textContent = priceText(Math.max(...values));
+      $('#priceAvg').textContent = priceText(values.reduce((sum, value) => sum + value, 0) / values.length);
+      const rows = priceState.history.slice(-10).reverse();
+      $('#priceTableBody').innerHTML = rows.map((row, index) => {
+        const previous = priceState.history[priceState.history.length - 1 - index - 1];
+        const diff = previous ? row.c - previous.c : null;
+        const cls = diff === null ? '' : diff > 0 ? 'cell-up' : diff < 0 ? 'cell-down' : '';
+        const changeCell = diff === null ? '—' : `<span class="${cls}">${priceSigned(diff)}</span>`;
+        const date = isEnglish() ? row.d : faDigits(row.j || row.d);
+        return `<tr><td>${date}</td><td>${priceInt(row.o)}</td><td>${priceInt(row.l)}</td><td>${priceInt(row.h)}</td><td>${priceInt(row.c)}</td><td>${changeCell}</td></tr>`;
+      }).join('');
+    } else {
+      $('#priceValue').textContent = '—';
+      change.textContent = '—';
+      change.className = 'price-change flat';
+      $('#priceToman').hidden = true;
+      $('#priceRangeFrom').textContent = priceL('داده‌ای دریافت نشد', 'No data received');
+      $('#priceRangeTo').textContent = '';
+      ['#priceLow', '#priceHigh', '#priceAvg'].forEach((selector) => { const cell = $(selector); if (cell) cell.textContent = '—'; });
+      $('#priceTableBody').innerHTML = `<tr><td colspan="6">${priceL('در حال حاضر داده‌ای در دسترس نیست.', 'No data is available right now.')}</td></tr>`;
+    }
+    const live = $('#priceLive');
+    live.className = 'price-live ' + fresh.cls;
+    live.innerHTML = `<i></i>${fresh.label}`;
+    priceDrawChart($('#priceChart'), priceState.history, { compact: false });
+  }
+}
+
+// Redraw on resize/rotation: the canvas is sized in CSS pixels and has to follow.
+let priceResizeTimer = 0;
+window.addEventListener('resize', () => {
+  window.clearTimeout(priceResizeTimer);
+  priceResizeTimer = window.setTimeout(() => { if (priceRenderedOnce) renderPrice(); }, 180);
+});
+
+// styles.css is linked with media="print" and swapped to "all" by an inline
+// script, so on the first paint the strip may still have its intrinsic size. Any
+// canvas drawn before the layout settled is re-drawn once the size is real.
+function priceEnsureCharts() {
+  if (!priceState.history.length) return;
+  const stripCanvas = document.querySelector('#homePriceChart canvas');
+  if (stripCanvas) {
+    const known = priceCharts.get(stripCanvas);
+    const stale = !known || Math.abs(known.cssWidth - stripCanvas.clientWidth) > 1;
+    if (stale) priceDrawChart(stripCanvas, priceSparkRows(priceState.history.slice(-40)), { compact: true });
+  }
+  const chart = $('#priceChart');
+  if (chart) {
+    const known = priceCharts.get(chart);
+    const stale = !known || Math.abs(known.cssWidth - chart.clientWidth) > 1;
+    if (stale) priceDrawChart(chart, priceState.history, { compact: false });
+  }
+}
+window.addEventListener('load', priceEnsureCharts);
+window.addEventListener('orientationchange', () => window.setTimeout(priceEnsureCharts, 250));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(priceEnsureCharts).catch(() => {});
+[0, 120, 400, 1200].forEach((delay) => window.setTimeout(priceEnsureCharts, delay));
+
+// Coming back to the tab refreshes the quote, at most every ten minutes.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  if (Date.now() - priceState.fetchedAt > PRICE_REFRESH_MS) loadPrice();
+});
+
+$$('[data-route="price"]').forEach((element) => element.addEventListener('click', () => {
+  if (!priceState.history.length) loadPrice();
+  else if (Date.now() - priceState.fetchedAt > PRICE_REFRESH_MS) loadPrice();
+}));
+
+loadPrice();

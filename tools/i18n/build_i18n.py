@@ -541,7 +541,31 @@ LIVE_BLOCK = r'''
 257|Angle size
 258|Type
 259|Plain
-260|Ribbed'''
+260|Ribbed
+261|Aluminium
+262|Fetching the price…
+263|Aluminium market
+264|Today's aluminium price
+265|World LME aluminium ingot price and the trend of the last three months; call us for section availability.
+266|Pure aluminium — LME
+267|Fetching…
+268|USD / tonne
+269|Low (3 months)
+270|High (3 months)
+271|Average (3 months)
+272|Daily price table
+273|Last 10 trading days
+274|Date
+275|Open
+276|Low
+277|High
+278|Close
+279|Change
+280|Source: TGJU — base metals market. Price per metric tonne in USD; the toman figure is an estimate at today's dollar rate and is not a firm basis for a deal.
+281|Firm price and section availability
+282|Today's aluminium price — open the price page
+283|Aluminium price chart for the last three months
+284|Price'''
 
 PATTERNS_BLOCK = r'''
 وزن تقریبی: {0} کیلوگرم — چگالی {1} گرم بر سانتی‌متر مکعب|Approximate weight: {0} kg — density {1} g/cm³
