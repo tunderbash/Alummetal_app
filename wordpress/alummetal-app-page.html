@@ -68,13 +68,13 @@
 .amx-feat .amx-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .amx-feat h3{font-size:15.5px!important;line-height:1.7!important;color:var(--amx-ink)!important;margin:0 0 6px!important;font-weight:700!important}
 .amx-feat p{font-size:13.5px!important;line-height:1.9!important;color:var(--amx-grey)!important;margin:0!important}
-.amx-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:4px 0 6px}
+.amx-shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:4px 0 6px;max-width:980px;margin:0 auto;align-items:start}
 .amx-shot{min-width:0;text-align:center}
-.amx-shot .amx-frame{position:relative;background:#0e171d;border-radius:26px;padding:8px 6px 6px;box-shadow:0 20px 40px rgba(52,70,82,.18),0 0 0 1px rgba(255,255,255,.08);transition:transform .22s,box-shadow .22s}
-.amx-shot .amx-frame:before{content:"";position:absolute;top:3px;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:99px;background:#33454f}
+.amx-shot .amx-frame{position:relative;background:#0e171d;border-radius:20px;padding:6px 4px 5px;box-shadow:0 20px 40px rgba(52,70,82,.18),0 0 0 1px rgba(255,255,255,.08);transition:transform .22s,box-shadow .22s}
+.amx-shot .amx-frame:before{content:"";position:absolute;top:2px;left:50%;transform:translateX(-50%);width:20px;height:2px;border-radius:99px;background:#33454f}
 .amx-shot:hover .amx-frame{transform:translateY(-5px);box-shadow:0 28px 50px rgba(52,70,82,.24),0 0 0 1px rgba(255,255,255,.08)}
-.amx-shot img{border-radius:19px;width:100%;aspect-ratio:420/1000;object-fit:cover;object-position:center top}
-.amx-shot-t{margin-top:9px;font-size:12.5px;font-weight:700;color:#5d6e77}
+.amx-shot img{border-radius:15px;width:100%;aspect-ratio:420/1000;object-fit:cover;object-position:center top}
+.amx-shot-t{margin-top:7px;font-size:11.5px;font-weight:700;color:#5d6e77}
 .amx-install{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(115deg,#2f4049,#1d2931);padding:32px 32px 28px;color:#dfe9ed}
 .amx-install:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(192,95,95,.3),transparent 68%);bottom:-190px;right:-90px}
 .amx-install-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap;position:relative;z-index:1}
@@ -144,7 +144,7 @@
 .amx-shots{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .amx-shots::-webkit-scrollbar{height:6px}
 .amx-shots::-webkit-scrollbar-thumb{background:#cfd8dc;border-radius:99px}
-.amx-shot{flex:0 0 168px;scroll-snap-align:start}
+.amx-shot{flex:0 0 148px;scroll-snap-align:start}
 .amx-tools{grid-template-columns:1fr;gap:18px}
 .amx-tools-stats{grid-template-columns:repeat(3,1fr);gap:0 14px;margin:16px 0 0}
 .amx-tools-stats div{flex-direction:column;align-items:flex-start;gap:4px;border-bottom:0;border-inline-start:2px solid rgba(178,82,82,.35);padding:0 10px 0 0}
@@ -233,7 +233,7 @@
 <div class="amx-price-spark"><svg viewBox="0 0 320 84" aria-hidden="true"><path d="M8 26 L42 35 L76 22 L110 40 L144 36 L178 51 L212 43 L246 58 L280 50 L312 66" fill="none" stroke="#c98a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="amx-price-spark-label">قیمت و نمودار کامل در اپ</span></div></div>
 <div class="amx-price-foot"><span>برای مشاهدهٔ قیمت روز، وارد اپلیکیشن شوید.</span><span class="amx-price-cta">ورود به اپلیکیشن ←</span></div></a></div>
 <div class="amx-sec"><div class="amx-head"><div><span class="amx-eyebrow">ابزارهای اپ</span><h2>هر چیزی که سرِ کار لازم دارید</h2>
-<p>هفت ابزار تخصصی، بدون منوی شلوغ و بدون معطلی.</p></div></div>
+<p>ابزارهای تخصصی، بدون منوی شلوغ و بدون معطلی.</p></div></div>
 <div class="amx-feats"><div class="amx-feat"><span class="amx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M9 11h1.5m3 0H15M9 15h1.5m3 0H15M9.5 18.5h5"/></svg></span><h3>محاسبهٔ وزن مقاطع</h3>
 <p>مقطع، آلیاژ و ابعاد را وارد کنید؛ وزن دقیق را بگیرید.</p></div>
 <div class="amx-feat"><span class="amx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.2v9.6L12 21l8-4.2V7.2z"/><path d="M4.3 7.3 12 11.4l7.7-4.1M12 11.4V21"/></svg></span><h3>کاتالوگ محصولات</h3>
@@ -246,8 +246,7 @@
 <p>از درب و پنجره تا دریایی و هوافضا، پیشنهاد بگیرید.</p></div>
 <div class="amx-feat"><span class="amx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 20V6.5m0 0L3.8 9.3M6.5 6.5l2.7 2.8"/><path d="M17.5 4v13.5m0 0 2.7-2.8M17.5 17.5l-2.7-2.8"/></svg></span><h3>مقایسهٔ آلیاژها</h3>
 <p>تا سه آلیاژ را کنار هم بگذارید و راحت انتخاب کنید.</p></div>
-<div class="amx-feat"><span class="amx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg></span><h3>قیمت روز آلومینیوم</h3>
-<p>قیمت جهانی LME و معادل تقریبی تومانی، با نمودار سه‌ماهه.</p></div></div></div>
+</div></div>
 <div class="amx-sec"><div class="amx-head"><div><span class="amx-eyebrow">پیش‌نمایش</span><h2>یک نگاه به داخل اپ</h2>
 <p>رابط فارسی، ساده و سریع — روی موبایل و دسکتاپ.</p></div></div>
 <div class="amx-shots">
@@ -300,16 +299,6 @@
 <div class="amx-aud"><span class="amx-aud-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="amx-aud-t">مهندسان و کارشناسان فنی</span></div>
 <div class="amx-aud"><span class="amx-aud-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="amx-aud-t">فعالان حوزه اکستروژن و مقاطع آلومینیومی</span></div>
 <div class="amx-aud"><span class="amx-aud-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="amx-aud-t">دانشجویان و علاقه‌مندان مهندسی مواد و متالورژی</span></div></div></div>
-<div class="amx-sec amx-sec-tight"><div class="amx-head"><div><span class="amx-eyebrow">نصب و استفاده</span><h2>بدون نیاز به دانلود از فروشگاه‌های اپلیکیشن</h2>
-<p>فقط با مرورگر وارد شوید و در صورت تمایل روی صفحه اصلی گوشی نصب کنید</p></div></div>
-<div class="amx-info"><div class="amx-info-card"><h3>روش استفاده</h3>
-<ol><li>به نشانی <a href="https://app-alummetal.ir" target="_blank" rel="noopener">https://app-alummetal.ir</a> مراجعه کنید.</li>
-<li>ابزار موردنیاز خود، مانند محاسبه وزن، قیمت روز، کاتالوگ یا دانشنامه آلیاژها را انتخاب کنید.</li>
-<li>برای دسترسی سریع‌تر، وب‌اپلیکیشن را به صفحه اصلی گوشی اضافه کنید.</li></ol></div>
-<div class="amx-info-card"><h3>نصب روی گوشی</h3>
-<div class="amx-info-row"><div><strong>اندروید (Chrome):</strong><br>منوی سه‌نقطه <span class="amx-flow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span> <strong>نصب برنامه</strong> یا <strong>Add to Home screen</strong> <span class="amx-flow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span> تأیید</div>
-<div><strong>آیفون و آیپد (Safari):</strong><br>دکمه اشتراک‌گذاری <span class="amx-flow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span> <strong>افزودن به صفحه اصلی</strong> <span class="amx-flow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span> <strong>Add</strong></div>
-<div><strong>کامپیوتر (Chrome / Edge):</strong><br>آیکون نصب کنار نوار آدرس <span class="amx-flow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span> نصب را تأیید کنید</div></div></div></div></div>
 <div class="amx-sec amx-sec-tight"><div class="amx-pane"><span class="amx-kicker"><i></i> چرا آلوم‌متال؟</span><h2>چرا آلوم‌متال؟</h2>
 <p class="amx-pane-lead">آلوم‌متال با فعالیت در حوزه محصولات و آلیاژهای آلومینیوم، دانش فنی و ابزارهای دیجیتال را به نیازهای عملی بازار نزدیک‌تر می‌کند؛ یعنی دسترسی آسان‌تر به ابزارهای محاسباتی، اطلاعات فنی و امکاناتی که در شناخت و انتخاب محصولات آلومینیومی کاربرد دارند.</p>
 <p class="amx-pane-lead">هدف، ایجاد تجربه‌ای ساده‌تر و کاربردی‌تر برای افرادی است که در زمینه آلومینیوم فعالیت می‌کنند و به اطلاعات تخصصی این صنعت نیاز دارند.</p></div></div>
