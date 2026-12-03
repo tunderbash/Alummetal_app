@@ -769,3 +769,12 @@ body.light .service-card.lime .service-icon{background:rgba(29,125,106,.12);colo
   .service-grid .service-card span:not(.service-icon){font-size:11px}
   .service-grid .service-card small{font-size:8.5px}
 }
+
+/* --- home price strip: turn the trailing chevron into an obvious pill button --- */
+.aluminum-strip .strip-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(140,232,229,.5);color:#bff4f6;font-size:11px;font-weight:800;line-height:1;letter-spacing:.2px;white-space:nowrap;transition:background .2s,border-color .2s}
+.aluminum-strip .strip-go svg{width:13px;height:13px}
+.aluminum-strip:hover .strip-go{background:rgba(140,232,229,.22);border-color:rgba(140,232,229,.8)}
+.strip-go-text{display:inline-block}
+body.light .aluminum-strip .strip-go{background:rgba(17,124,136,.12);border-color:rgba(17,124,136,.35);color:#0f6b77}
+body.light .aluminum-strip:hover .strip-go{background:rgba(17,124,136,.2);border-color:rgba(17,124,136,.6)}
+@media(max-width:360px){.aluminum-strip .strip-go{padding:5px 8px;font-size:10px;gap:3px}.aluminum-strip .strip-go svg{width:12px;height:12px}}
