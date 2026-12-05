@@ -3,6 +3,10 @@
 
 DirectoryIndex index.html
 
+# Some cPanel hosts send .webmanifest as application/octet-stream; the PWA manifest
+# must be JSON for browsers to accept it.
+AddType application/manifest+json .webmanifest
+
 # One canonical address: https://app-alummetal.ir — strip "www." and force HTTPS.
 # Without this the same page answers on http://, https://, www. and non-www, and
 # Google has to guess which copy to index. 301 tells it exactly.
