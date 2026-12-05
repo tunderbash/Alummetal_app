@@ -778,3 +778,14 @@ body.light .service-card.lime .service-icon{background:rgba(29,125,106,.12);colo
 body.light .aluminum-strip .strip-go{background:rgba(17,124,136,.12);border-color:rgba(17,124,136,.35);color:#0f6b77}
 body.light .aluminum-strip:hover .strip-go{background:rgba(17,124,136,.2);border-color:rgba(17,124,136,.6)}
 @media(max-width:360px){.aluminum-strip .strip-go{padding:5px 8px;font-size:10px;gap:3px}.aluminum-strip .strip-go svg{width:12px;height:12px}}
+
+/* ==========================================================================
+   Layer: menu drawer hugs the viewport edge at every width below the desktop
+   sidebar breakpoint. The old 481px/700px rules aligned the drawer with the
+   centred 480/960px app column, so on a laptop or tablet the open menu floated
+   near the middle of the screen instead of sliding in from the edge.
+   ========================================================================== */
+@media(max-width:1023px){
+  .drawer{left:auto;right:0;margin-left:0;margin-right:0}
+  html[dir="ltr"] .drawer{left:0;right:auto;margin-left:0;margin-right:0}
+}
