@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Packaging archives are never page content (they live in web/ by accident).
+Disallow: /*.zip$
+
 Sitemap: https://app-alummetal.ir/sitemap.xml
